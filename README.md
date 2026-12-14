@@ -9,7 +9,7 @@ Author: Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568
   - Proves that every minimal compact elliptic surface with nonnegative Campana orbifold Euler characteristic (including all good and bad nonhyperbolic orbifolds such as Dolgachev surfaces, with or without a section) is Oka and remains Oka after deleting any finite set of points.
   - Proves finite-puncture stability across every compact Oka complex surface (including projective and non-projective K3, Enriques, minimal Enoki, Hopf, Kodaira, elliptic-ruled, and rational surfaces), establishing arbitrary iterated blow-up stability and complete bimeromorphic invariance of the Oka property in complex dimension two.
   - Proves that a compact complex surface is Oka if and only if it is Oka-1 (ruling out general-type Oka-1 projective varieties in every positive dimension via Demailly jet differentials), and establishes the six-way equivalence (Oka, Oka-1, strong $\mathbb{C}^2$-dominability, $\mathbb{C}^2$-dominability, Campana specialness, and $(\kappa \le 1,\ \pi_1\text{ virtually abelian})$) plus smooth diffeomorphism and deformation invariance for all compact Kähler surfaces.
-  - **Preprints:** Zenodo Concept DOI and Hexagon links added upon public release.
+  - **Preprints:** Zenodo Concept DOI [`https://doi.org/10.5281/zenodo.25175913`](https://doi.org/10.5281/zenodo.25175913) (v1.01 record `10.5281/zenodo.25175914`); Hexagon [`https://hexagonmath.org/2612.01934`](https://hexagonmath.org/2612.01934) (`hexagon:2612.01934`).
 
 ## What is in this repository
 
