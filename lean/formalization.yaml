@@ -1,0 +1,160 @@
+version: v0.4
+project:
+  name: Sharp characterization and minimal support of concave lattice barriers
+  description: >-
+    Lean proves ConcaveBarrier.strict_margin_barrier_classification, strengthening
+    and sharply characterizing Lemma 5.3 of The Oka Property Is Completely
+    Classified for Compact Complex Surfaces. In any additive abelian group with a
+    translation-invariant metric, a finite move set M, and a positive margin
+    c > 0: for finite P0 ⊆ D and r > 0 on D, midpoint closure of D and the
+    minimum-neighbor jump min(r(q+e), r(q-e)) + c ≤ r(q) imply the weak-inequality
+    (≥, open-ball complement) barrier HasBarrier; every finite support satisfying
+    even the strict-inequality (>, closed-ball complement) barrier HasOpenBarrier
+    contains midpointClosure M P0; whenever every e ∈ M has infinite order
+    (allowing arbitrary integral relations and ambient torsion), midpointClosure M P0
+    is finite and itself carries a strictly concave barrier (gap ≥ 2c) with
+    arbitrary positive floor; and when the metric is nondiscrete, both local
+    barrier variants are equivalent to P0 ⊆ D, r > 0 on D, midpoint closure, and
+    the minimum-neighbor jump condition, while universal barrier existence over
+    all finite P0 is equivalent to every move having infinite order. Compactness
+    of K on a compact elliptic curve, K3 sewing, Stein-fibration Oka proofs,
+    global Enriques–Kodaira classification, and 18 supporting library declarations
+    remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CV, math.MG, math.GR]
+  msc2020: [32Q56, 20K01, 51F99]
+sources:
+- title: The Oka Property Is Completely Classified for Compact Complex Surfaces
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25175913
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25175913
+  relationship: formalizes
+  note: >-
+    Public v1.01 TeX, lines 591–614 (Lemma 5.3, Concave Lattice Barrier with
+    Strict Margin). The comparison strengthens Lemma 5.3 from two Z-independent
+    moves to arbitrary finite infinite-order move sets, identifies the unique
+    inclusion-minimal midpoint-closure support, and proves local and global
+    sharpness in nondiscrete translation-invariant metric abelian groups.
+- title: "Stein Manifolds and Holomorphic Mappings: The Homotopy Principle in Complex Analysis"
+  authors: [Franc Forstnerič]
+  id: 10.1007/978-3-319-61058-0
+  type: book
+  location: https://doi.org/10.1007/978-3-319-61058-0
+  relationship: background
+  note: Background monograph on Oka theory and the homotopy principle in complex analysis.
+- title: Oka-1 manifolds
+  authors: [Antonio Alarcón, Franc Forstnerič]
+  id: 10.1007/s00209-025-03833-4
+  type: paper
+  location: https://doi.org/10.1007/s00209-025-03833-4
+  relationship: background
+  note: Background on Oka-1 manifolds and dense dominability for complex surfaces.
+- title: Oka's principle for holomorphic sections of elliptic bundles
+  authors: [Mikhail Gromov]
+  id: 10.2307/1990897
+  type: paper
+  location: https://doi.org/10.2307/1990897
+  relationship: background
+  note: Foundational paper introducing the Oka property and elliptic bundles.
+- title: Algebraic surfaces holomorphically dominable by C^2
+  authors: [Gregery T. Buzzard, Steven S. Y. Lu]
+  id: 10.1007/s002220050021
+  type: paper
+  location: https://doi.org/10.1007/s002220050021
+  relationship: background
+  note: Background on C^2-dominability of compact complex surfaces.
+related_formalizations:
+- id: lean/OkaSurfaces/Defs/Core.lean
+  relationship: adapts
+  note: Translation-invariant metric context from the supporting OkaSurfaces library.
+- id: lean/OkaSurfaces/Engines/HopfAndK3Barrier.lean
+  relationship: extends
+  note: >-
+    Extends the two-move Z-independent concave lattice barrier of
+    OkaSurfaces.concave_lattice_barrier_and_sewing_margin to arbitrary finite
+    move sets with arbitrary integral relations, unique inclusion-minimal
+    midpoint-closure support, and sharp local and global characterizations.
+status:
+  completeness: partial
+  scope: >-
+    ConcaveBarrier.strict_margin_barrier_classification alone is compared. Its
+    inputs are an additive abelian group E with a translation-invariant metric,
+    a finite move set M, and a positive margin c > 0 (with nondiscreteness
+    assumed only in Part 4). No custom axioms or interface records are used.
+    RegistrySolution imports only Mathlib. RegistryChallenge contains one
+    intentional comparison placeholder. The solution and supporting library
+    have no open proofs or custom axioms. The 18 declarations of OkaSurfaces
+    (10 unconditional pure-Mathlib components, 4 abstract non-vacuity
+    consistency witnesses, and 4 abstract conditional headline reductions) are
+    separate and outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini developed the supporting
+      OkaSurfaces library and authored, proved, and packaged the standalone
+      ConcaveBarrier characterization. Separate Google Gemini and OpenAI Codex
+      sessions independently reviewed the statement, scope, and package and
+      verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem strengthens Lemma 5.3 from two Z-independent moves with
+    margin 1/2 and radius floor 2 to any finite move set M of infinite-order
+    elements (allowing arbitrary integral relations among M and ambient torsion),
+    any margin c > 0, and any positive floor rMin > 0, proving finiteness and
+    exact inclusion-minimality of midpointClosure M P0 and establishing sharp
+    local and global equivalences in nondiscrete metrics. Compactness of K on a
+    compact elliptic curve follows from compactness of E and openness of the
+    excluded balls and is outside this theorem. The complex-geometric K3 sewing
+    construction, symplectic form estimates, Stein-fibration Oka proofs, global
+    Enriques–Kodaira surface classification (Theorems 1–4), and the 18 supporting
+    OkaSurfaces declarations remain outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all four parts of
+    ConcaveBarrier.strict_margin_barrier_classification, edge cases (empty sets,
+    zero move, 2-torsion, discrete vs nondiscrete metrics), and scope boundaries
+    against public v1.01 Lemma 5.3.
+alignment:
+  namespace: ConcaveBarrier
+  statements:
+  - source: >-
+      Let E be an additive abelian group equipped with a translation-invariant
+      metric dist(x + a, y + a) = dist(x, y), let M be a finite subset of E, and
+      let c > 0. Call S midpoint-closed under M if q + e ∈ S and q - e ∈ S with
+      e ∈ M imply q ∈ S, and let midpointClosure M P0 be the intersection of all
+      midpoint-closed sets containing P0. Call (D, r) a weak-inequality (≥,
+      open-ball complement) strict-margin barrier HasBarrier M c P0 D r if
+      P0 ⊆ D, r > 0 on D, and for all sufficiently small ε > 0 every x with
+      dist(x, q) ≥ ε r(q) on D has, for each e ∈ M, a translate x ± e satisfying
+      dist(x ± e, q) ≥ ε (r(q) + c) on D; define HasOpenBarrier identically with
+      the strict hypothesis dist(x, q) > ε r(q) (closed-ball complement). Then:
+      (1) for any finite P0 ⊆ D and r > 0 on D, midpoint closure of D together
+      with min(r(q + e), r(q - e)) + c ≤ r(q) whenever q, q ± e ∈ D and e ∈ M
+      implies HasBarrier M c P0 D r;
+      (2) every finite support D satisfying HasOpenBarrier M c P0 D r contains
+      midpointClosure M P0;
+      (3) if every e ∈ M has infinite order, then for every finite P0 and every
+      rMin > 0, midpointClosure M P0 is finite and itself supports a HasBarrier
+      with r ≥ rMin on D and strict arithmetic-mean concavity
+      (r(q + e) + r(q - e))/2 + 2c ≤ r(q) for all q, q ± e ∈ D and e ∈ M;
+      (4) if the metric is nondiscrete (every δ > 0 admits z ≠ 0 with
+      dist(z, 0) < δ), then for every finite P0, D and r : E → ℝ, both
+      HasBarrier and HasOpenBarrier are equivalent to P0 ⊆ D, r > 0 on D,
+      midpoint closure of D, and the minimum-neighbor jump condition, and
+      existence of a barrier (closed or open variant) for every finite P0 holds
+      if and only if every e ∈ M has infinite order.
+    lean: ConcaveBarrier.strict_margin_barrier_classification
+    module: RegistryChallenge
+    status: proved

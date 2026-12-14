@@ -1,0 +1,62 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import OkaSurfaces
+import RegistrySolution
+
+#check @ConcaveBarrier.strict_margin_barrier_classification
+#print axioms ConcaveBarrier.strict_margin_barrier_classification
+
+#check @OkaSurfaces.orbifold_nonhyperbolic_classification
+#print axioms OkaSurfaces.orbifold_nonhyperbolic_classification
+
+#check @OkaSurfaces.stein_puncture_avoidance_and_jacobian
+#print axioms OkaSurfaces.stein_puncture_avoidance_and_jacobian
+
+#check @OkaSurfaces.orbifold_base_change_factorization_and_adjunction
+#print axioms OkaSurfaces.orbifold_base_change_factorization_and_adjunction
+
+#check @OkaSurfaces.hopf_covering_discreteness_and_fiber_finiteness
+#print axioms OkaSurfaces.hopf_covering_discreteness_and_fiber_finiteness
+
+#check @OkaSurfaces.concave_lattice_barrier_and_sewing_margin
+#print axioms OkaSurfaces.concave_lattice_barrier_and_sewing_margin
+
+#check @OkaSurfaces.action_torus_three_cycle_safety
+#print axioms OkaSurfaces.action_torus_three_cycle_safety
+
+#check @OkaSurfaces.iterated_blowup_exceptional_induction
+#print axioms OkaSurfaces.iterated_blowup_exceptional_induction
+
+#check @OkaSurfaces.sl2z_stabilizer_abelian_and_dehn_obstruction
+#print axioms OkaSurfaces.sl2z_stabilizer_abelian_and_dehn_obstruction
+
+#check @OkaSurfaces.elliptic_monodromy_virtually_abelian
+#print axioms OkaSurfaces.elliptic_monodromy_virtually_abelian
+
+#check @OkaSurfaces.gen_type_jet_vanishing_contradiction
+#print axioms OkaSurfaces.gen_type_jet_vanishing_contradiction
+
+#check @OkaSurfaces.nv_oka_analytic_framework
+#print axioms OkaSurfaces.nv_oka_analytic_framework
+
+#check @OkaSurfaces.nv_elliptic_puncture_input
+#print axioms OkaSurfaces.nv_elliptic_puncture_input
+
+#check @OkaSurfaces.nv_minimal_puncture_input
+#print axioms OkaSurfaces.nv_minimal_puncture_input
+
+#check @OkaSurfaces.nv_surface_classification_input
+#print axioms OkaSurfaces.nv_surface_classification_input
+
+#check @OkaSurfaces.thm_1_special_elliptic_punctures
+#print axioms OkaSurfaces.thm_1_special_elliptic_punctures
+
+#check @OkaSurfaces.thm_2_punctures_blowups_bimeromorphic
+#print axioms OkaSurfaces.thm_2_punctures_blowups_bimeromorphic
+
+#check @OkaSurfaces.thm_3_complete_enriques_kodaira_classification
+#print axioms OkaSurfaces.thm_3_complete_enriques_kodaira_classification
+
+#check @OkaSurfaces.thm_4_kahler_six_way_and_invariance
+#print axioms OkaSurfaces.thm_4_kahler_six_way_and_invariance

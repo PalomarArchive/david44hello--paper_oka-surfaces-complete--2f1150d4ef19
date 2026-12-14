@@ -1,21 +1,18 @@
-# The Oka Property Is Completely Classified for Compact Complex Surfaces
+# Sharp characterization and minimal support of concave lattice barriers
 
-Author: Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+In an additive abelian group `E` with a translation-invariant metric, when can every finite forbidden set `P0` be enlarged to a finite weighted barrier `(D, r)` so that, for all sufficiently small `ε > 0`, every point outside the open `ε r(q)`-balls around `D` has a strict-margin escape `x + e` or `x - e` clearing every `q ∈ D` by `ε (r(q) + c)` for every move `e` in a finite move set `M`? Lean proves a sharp characterization strengthening [Lemma 5.3](https://doi.org/10.5281/zenodo.25175913).
 
-## Paper (`v1.01`)
+For any finite move set `M` and strict margin `c > 0`:
 
-- **Standalone pure-hand paper (`v1.01`, 25 pages, 2 figures, 1 summary table, dated December 13, 2026):**
-  - Completes the Oka classification of all compact complex surfaces—minimal and non-minimal, Kähler and non-Kähler.
-  - Proves that every minimal compact elliptic surface with nonnegative Campana orbifold Euler characteristic (including all good and bad nonhyperbolic orbifolds such as Dolgachev surfaces, with or without a section) is Oka and remains Oka after deleting any finite set of points.
-  - Proves finite-puncture stability across every compact Oka complex surface (including projective and non-projective K3, Enriques, minimal Enoki, Hopf, Kodaira, elliptic-ruled, and rational surfaces), establishing arbitrary iterated blow-up stability and complete bimeromorphic invariance of the Oka property in complex dimension two.
-  - Proves that a compact complex surface is Oka if and only if it is Oka-1 (ruling out general-type Oka-1 projective varieties in every positive dimension via Demailly jet differentials), and establishes the six-way equivalence (Oka, Oka-1, strong $\mathbb{C}^2$-dominability, $\mathbb{C}^2$-dominability, Campana specialness, and $(\kappa \le 1,\ \pi_1\text{ virtually abelian})$) plus smooth diffeomorphism and deformation invariance for all compact Kähler surfaces.
-  - **Preprints:** Zenodo Concept DOI [`https://doi.org/10.5281/zenodo.25175913`](https://doi.org/10.5281/zenodo.25175913) (v1.01 record `10.5281/zenodo.25175914`); Hexagon [`https://hexagonmath.org/2612.01934`](https://hexagonmath.org/2612.01934) (`hexagon:2612.01934`).
+| Setting | Verified result |
+|---|---|
+| Any invariant-metric abelian group | For finite `P0 ⊆ D` and `r > 0` on `D`, midpoint closure of `D` and the minimum-neighbor jump `min (r (q + e)) (r (q - e)) + c ≤ r q` imply the weak-inequality (`≥`, open-ball complement) barrier `HasBarrier M c P0 D r`. |
+| Any invariant-metric abelian group | Every finite support `D` satisfying even the weakened strict-inequality (`>`, closed-ball complement) barrier `HasOpenBarrier M c P0 D r` contains `midpointClosure M P0`. |
+| Every `e ∈ M` has infinite order | Allowing arbitrary integral relations among `M` and arbitrary torsion in `E`, `midpointClosure M P0` is finite and itself supports a strictly concave `HasBarrier` with arbitrary positive floor `rMin > 0` and arithmetic-mean concavity gap at least `2c` (recovering Lemma 5.3 at `M = {u, v}`, `c = 1/2`, `rMin = 2`). |
+| Nondiscrete invariant-metric abelian group | For finite `P0`, `D` and `r : E → ℝ`, `HasBarrier` and `HasOpenBarrier` are both equivalent to `P0 ⊆ D`, `r > 0` on `D`, midpoint closure of `D`, and the minimum-neighbor jump condition; universal barrier existence over all finite `P0` holds if and only if every move in `M` has infinite order. |
 
-## What is in this repository
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-- `paper/Goel_oka_surfaces_complete.pdf` — frozen PDF of `v1.01` (MD5 `95d75666a586b5530287c092bdf555cb`, SHA-256 `bc7d739857c150a94c8e7ffda99d03fde734a5f6dda615d24527a30bd9547e2b`).
-- `tex/goel_oka_surfaces_v1.01.tex` — standalone public LaTeX source (MD5 `0e55ad334be9f551fa04313347c340f3`, compiles cleanly with `pdflatex` with all figures inlined).
+The sole comparison covers `ConcaveBarrier.strict_margin_barrier_classification`. Compactness of `K` on a compact elliptic curve, the complex-geometric K3 sewing construction, symplectic estimates, Stein-fibration Oka proofs, and the global Enriques–Kodaira surface classification remain outside it. The [supporting library](lean/CLAIM_MAP.tsv) contains 18 separate declarations (10 unconditional pure-Mathlib components, 4 abstract non-vacuity consistency witnesses, and 4 conditional headline reductions).
 
-## Rights
-
-All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
